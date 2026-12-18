@@ -1,0 +1,45 @@
+from dotenv import load_dotenv
+
+load_dotenv()
+
+from langchain.agents import create_agent
+from langchain.tools import tool
+from langchain_core.messages import HumanMessage
+from langchain_google_genai import ChatGoogleGenerativeAI
+from tavily import TavilyClient
+
+tavily = TavilyClient()
+
+@tool
+def search(query: str) -> str:
+    """
+    Tool that searches ove rthe internet
+    Args:
+        query: The query to search for
+
+    Returns:
+        The search result as a string
+    """
+
+    print(f"Searching for: {query}")
+    # return f"Today on 17th Dec Delhi temperature at 12:30PM is 12°C"
+    return tavily.search(query)
+
+llm = ChatGoogleGenerativeAI(temperature = 0,model="gemini-3.5-flash-lite")
+tools = [search]
+agent = create_agent(model=llm, tools=tools)
+
+
+def main():
+    print("Hello from langchain-course!")
+    result = agent.invoke({"messages":[HumanMessage(content="What is the weather in Delhi?")]})
+    print(result)
+    print(result["messages"][-1].text)
+
+if __name__ == "__main__":
+    main()
+
+
+
+
+
