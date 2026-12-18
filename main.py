@@ -6,27 +6,28 @@ from langchain.agents import create_agent
 from langchain.tools import tool
 from langchain_core.messages import HumanMessage
 from langchain_google_genai import ChatGoogleGenerativeAI
-from tavily import TavilyClient
+# from tavily import TavilyClient
+from langchain_tavily import TavilySearch
 
-tavily = TavilyClient()
+# tavily = TavilyClient()
 
-@tool
-def search(query: str) -> str:
-    """
-    Tool that searches ove rthe internet
-    Args:
-        query: The query to search for
+# @tool
+# def search(query: str) -> str:
+#     """
+#     Tool that searches ove rthe internet
+#     Args:
+#         query: The query to search for
 
-    Returns:
-        The search result as a string
-    """
+#     Returns:
+#         The search result as a string
+#     """
 
-    print(f"Searching for: {query}")
-    # return f"Today on 17th Dec Delhi temperature at 12:30PM is 12°C"
-    return tavily.search(query)
+#     print(f"Searching for: {query}")
+#     # return f"Today on 17th Dec Delhi temperature at 12:30PM is 12°C"
+#     return tavily.search(query)
 
 llm = ChatGoogleGenerativeAI(temperature = 0,model="gemini-3.5-flash-lite")
-tools = [search]
+tools = [TavilySearch()]
 agent = create_agent(model=llm, tools=tools)
 
 
